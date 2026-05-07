@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0a0a0f;
+  --color-bg-soft: #101018;
+  --color-panel: #1a1a25;
+  --color-panel-2: #12121a;
+  --color-panel-3: #252535;
+  --color-text: #e5e7eb;
+  --color-text-muted: #9ca3af;
+  --color-text-soft: #6b7280;
+  --color-border: rgba(75, 85, 99, 0.62);
+  --color-border-strong: rgba(249, 115, 22, 0.42);
+  --color-accent: #ea580c;
+  --color-accent-hover: #f97316;
+  --color-accent-soft: rgba(249, 115, 22, 0.16);
+  --color-accent-text: #fff7ed;
+  --color-gold: #fbbf24;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-warning: #d97706;
+  --color-input-bg: #12121a;
+  --color-input-border: #343447;
+  --color-shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+  --preview-gradient: linear-gradient(135deg, #1a0a0a 0%, #2d1010 30%, #4a1a0a 60%, #1a0a0a 100%);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f6f1e8;
+  --color-bg-soft: #efe6d7;
+  --color-panel: #fffaf0;
+  --color-panel-2: #ffffff;
+  --color-panel-3: #f1e3cf;
+  --color-text: #27211a;
+  --color-text-muted: #6f6253;
+  --color-text-soft: #8f7f6a;
+  --color-border: #d9c7ad;
+  --color-border-strong: #c98b43;
+  --color-accent: #b95616;
+  --color-accent-hover: #d66a1d;
+  --color-accent-soft: rgba(185, 86, 22, 0.12);
+  --color-accent-text: #fffaf0;
+  --color-gold: #9b6416;
+  --color-success: #247a44;
+  --color-danger: #b42318;
+  --color-warning: #a15c08;
+  --color-input-bg: #ffffff;
+  --color-input-border: #c9b391;
+  --color-shadow: 0 18px 40px rgba(98, 66, 28, 0.14);
+  --preview-gradient: linear-gradient(135deg, #fff5df 0%, #f1d5a5 35%, #d8843a 68%, #5a2115 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pixel-border {
+  border: 1.5px solid var(--color-border-strong);
+  box-shadow: var(--color-shadow);
+}
+
+.pixel-border-gold {
+  border: 1.5px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  box-shadow: var(--color-shadow);
+}
+
+.pixel-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.pixel-text-sm {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: var(--color-panel-2);
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  border-radius: 3px;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.flicker {
+  animation: flicker 3s ease-in-out infinite;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.app-shell {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-bg-soft) 78%, transparent), var(--color-bg) 28rem),
+    var(--color-bg);
+  color: var(--color-text);
+}
+
+.app-header,
+.app-footer {
+  background: color-mix(in srgb, var(--color-panel-2) 86%, transparent);
+  border-color: var(--color-border);
+}
+
+.app-card,
+.app-panel {
+  background: var(--color-panel);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.app-panel-2 {
+  background: var(--color-panel-2);
+  border-color: var(--color-border);
+}
+
+.app-input {
+  background: var(--color-input-bg);
+  border-color: var(--color-input-border);
+  color: var(--color-text);
+}
+
+.app-input:focus {
+  border-color: var(--color-accent);
+}
+
+.app-button-secondary {
+  background: var(--color-panel-2);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.app-button-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent-hover);
+}
+
+:root[data-theme='light'] .bg-dark-900 { background-color: var(--color-bg) !important; }
+:root[data-theme='light'] .bg-dark-800,
+:root[data-theme='light'] .bg-dark-800\/50,
+:root[data-theme='light'] .bg-dark-800\/80 { background-color: var(--color-panel-2) !important; }
+:root[data-theme='light'] .bg-dark-700,
+:root[data-theme='light'] .bg-dark-700\/50 { background-color: var(--color-panel) !important; }
+:root[data-theme='light'] .bg-dark-600,
+:root[data-theme='light'] .bg-dark-600\/30 { background-color: var(--color-panel-3) !important; }
+:root[data-theme='light'] .border-dark-600,
+:root[data-theme='light'] .border-dark-600\/50,
+:root[data-theme='light'] .border-dark-500 { border-color: var(--color-border) !important; }
+:root[data-theme='light'] .text-gray-200,
+:root[data-theme='light'] .text-gray-300 { color: var(--color-text) !important; }
+:root[data-theme='light'] .text-gray-400,
+:root[data-theme='light'] .text-gray-500,
+:root[data-theme='light'] .text-gray-600,
+:root[data-theme='light'] .text-gray-700 { color: var(--color-text-muted) !important; }
+:root[data-theme='light'] .text-fire-300,
+:root[data-theme='light'] .text-fire-400,
+:root[data-theme='light'] .text-fire-500 { color: var(--color-accent) !important; }
+:root[data-theme='light'] .text-gold-400,
+:root[data-theme='light'] .text-gold-500 { color: var(--color-gold) !important; }
+:root[data-theme='light'] .border-fire-500,
+:root[data-theme='light'] .border-fire-600 { border-color: var(--color-accent) !important; }
+:root[data-theme='light'] input,
+:root[data-theme='light'] textarea,
+:root[data-theme='light'] select {
+  background-color: var(--color-input-bg);
+  border-color: var(--color-input-border);
+  color: var(--color-text);
+}
+:root[data-theme='light'] option {
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+}
